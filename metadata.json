@@ -1,0 +1,6 @@
+{
+  "name": "فالینو — سیستم احراز هویت و امنیت حساب",
+  "description": "سامانه ثبت‌نام، ورود، تأیید ایمیل، بازیابی رمز عبور و مدیریت نشست‌های کاربران فالینو با معماری سازگار با Cloudflare D1.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
