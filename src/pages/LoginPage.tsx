@@ -48,11 +48,11 @@ export function LoginPage({ onSuccess, onNavigate, initialEmail = '' }: LoginPag
     <div className="space-y-6">
       <div className="space-y-2">
         <p className="text-xs font-medium text-[#C9A45C]">حساب کاربری فالینو</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F6F1E6]">
+        <h1 className="font-display text-[26px] sm:text-4xl font-bold leading-snug text-[#F6F1E6]">
           ورود با ایمیل
         </h1>
         <p className="text-sm leading-6 text-[#A8A295]">
-          برای دسترسی به تنظیمات امنیت حساب و مدیریت نشست‌ها وارد شوید.
+          برای ورود به وب‌سایت فالینو، نشانی ایمیل و رمز عبور خود را وارد کنید.
         </p>
       </div>
 
@@ -83,13 +83,13 @@ export function LoginPage({ onSuccess, onNavigate, initialEmail = '' }: LoginPag
         />
 
         <div className="flex items-center pt-1">
-          <label className="inline-flex items-center gap-2.5 text-sm text-[#CFC9BC] cursor-pointer select-none">
+          <label className="inline-flex min-h-[40px] items-center gap-2.5 text-sm text-[#CFC9BC] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
               disabled={loading}
-              className="h-4 w-4 rounded border-white/25 bg-[#0E1014] accent-[#C9A45C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C]/60"
+              className="h-4 w-4 shrink-0 rounded border-white/25 bg-[#0E1014] accent-[#C9A45C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9A45C]/60"
             />
             <span>مرا به خاطر بسپار (۳۰ روز)</span>
           </label>
@@ -100,7 +100,7 @@ export function LoginPage({ onSuccess, onNavigate, initialEmail = '' }: LoginPag
         </SubmitButton>
       </form>
 
-      <div className="border-t border-white/[0.08] pt-5 flex items-center justify-between gap-4 text-sm text-[#A8A295]">
+      <div className="border-t border-white/[0.08] pt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-[#A8A295]">
         <span>هنوز حساب کاربری ندارید؟</span>
         <button
           type="button"

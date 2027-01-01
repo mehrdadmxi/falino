@@ -307,7 +307,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
         .bind(new Date().toISOString(), auth.sessionId)
         .run();
       next();
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] requireAuth error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'خطایی در بررسی نشست رخ داد.' });
     }
   };
@@ -340,7 +341,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
           currentSessionId: auth.sessionId,
         },
       });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] session bootstrap error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, authenticated: false, user: null });
     }
   });
@@ -411,7 +413,7 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
         },
       });
     } catch (error) {
-      const msg = error instanceof Error ? error.message : '';
+      const msg = error instanceof Error ? error.message : String(error);
       if (msg.includes('UNIQUE constraint failed')) {
         res.status(409).json({
           ok: false,
@@ -420,6 +422,7 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
         });
         return;
       }
+      console.error('[faalino-auth] register error:', msg);
       res.status(500).json({ ok: false, message: 'ثبت‌نام انجام نشد. لطفاً کمی بعد دوباره تلاش کنید.' });
     }
   });
@@ -493,7 +496,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
           currentSessionId: sessionId,
         },
       });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] login error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'خطایی در ورود به حساب رخ داد.' });
     }
   });
@@ -507,7 +511,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
       }
       clearSessionCookie(req, res);
       res.json({ ok: true, message: 'با موفقیت از حساب کاربری خارج شدید.' });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] logout error:', error instanceof Error ? error.message : String(error));
       clearSessionCookie(req, res);
       res.status(500).json({ ok: false, message: 'خطا در خروج از حساب.' });
     }
@@ -559,7 +564,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
       }));
 
       res.json({ ok: true, sessions });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] list sessions error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'خطا در دریافت فهرست نشست‌ها.' });
     }
   });
@@ -593,7 +599,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
         revokedCurrent,
         message: revokedCurrent ? 'نشست فعلی خاتمه یافت.' : 'نشست انتخاب‌شده با موفقیت لغو شد.',
       });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] revoke session error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'لغو نشست انجام نشد.' });
     }
   });
@@ -614,7 +621,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
             ? `${result.meta.changes} نشست دیگر با موفقیت خاتمه یافت.`
             : 'نشست فعال دیگری برای لغو وجود ندارد.',
       });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] revoke others error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'خاتمه دادن به نشست‌های دیگر انجام نشد.' });
     }
   });
@@ -677,7 +685,8 @@ export function createAuthRouter(db: D1DatabaseLike): express.Router {
             ? `رمز عبور تغییر یافت و ${revokedCount} نشست دیگر نیز لغو شد.`
             : 'رمز عبور حساب شما با موفقیت تغییر یافت.',
       });
-    } catch {
+    } catch (error) {
+      console.error('[faalino-auth] change password error:', error instanceof Error ? error.message : String(error));
       res.status(500).json({ ok: false, message: 'تغییر رمز عبور انجام نشد.' });
     }
   });

@@ -52,7 +52,7 @@ export function RegisterPage({ initialEmail = '', onSuccess, onNavigate }: Regis
     <div className="space-y-6">
       <div className="space-y-2">
         <p className="text-xs font-medium text-[#C9A45C]">ایجاد حساب جدید</p>
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#F6F1E6]">
+        <h1 className="font-display text-[26px] sm:text-4xl font-bold leading-snug text-[#F6F1E6]">
           ثبت‌نام در فالینو
         </h1>
         <p className="text-sm leading-6 text-[#A8A295]">
@@ -106,7 +106,7 @@ export function RegisterPage({ initialEmail = '', onSuccess, onNavigate }: Regis
         </div>
       </form>
 
-      <div className="border-t border-white/[0.08] pt-5 flex items-center justify-between gap-4 text-sm text-[#A8A295]">
+      <div className="border-t border-white/[0.08] pt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-[#A8A295]">
         <span>قبلاً ثبت‌نام کرده‌اید؟</span>
         <button
           type="button"

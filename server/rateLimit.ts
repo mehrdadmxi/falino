@@ -29,6 +29,7 @@ export function computeRateLimitTransition(
   nextWindowStartIso: string;
   nextBlockedUntilIso: string | null;
 } {
+  let blockExpired = false;
   if (existing?.blocked_until) {
     const blockedMs = Date.parse(existing.blocked_until);
     if (!Number.isNaN(blockedMs) && blockedMs > nowMs) {
@@ -40,11 +41,17 @@ export function computeRateLimitTransition(
         nextBlockedUntilIso: existing.blocked_until,
       };
     }
+    if (!Number.isNaN(blockedMs) && blockedMs <= nowMs) {
+      blockExpired = true;
+    }
   }
 
   const windowStartMs = existing ? Date.parse(existing.window_started_at) : NaN;
   const windowExpired =
-    !existing || Number.isNaN(windowStartMs) || nowMs - windowStartMs >= policy.windowSeconds * 1000;
+    blockExpired ||
+    !existing ||
+    Number.isNaN(windowStartMs) ||
+    nowMs - windowStartMs >= policy.windowSeconds * 1000;
 
   const baseAttempts = windowExpired ? 0 : existing.attempts;
   const nextAttempts = baseAttempts + 1;
@@ -103,6 +110,9 @@ export async function peekRateLimit(
         remaining: 0,
         retryAfterSeconds: Math.max(1, Math.ceil((blockedMs - nowMs) / 1000)),
       };
+    }
+    if (!Number.isNaN(blockedMs) && blockedMs <= nowMs) {
+      return { allowed: true, remaining: policy.maxAttempts, retryAfterSeconds: 0 };
     }
   }
 

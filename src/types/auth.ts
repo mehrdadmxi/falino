@@ -1,4 +1,4 @@
-export type AuthRoute = '/login' | '/register' | '/security';
+export type AuthRoute = '/' | '/login' | '/register';
 
 export interface UserProfile {
   id: string;

@@ -85,7 +85,7 @@ interface AuthContext {
   updatedAt: string;
 }
 
-let schemaReadyPromise: Promise<void> | null = null;
+const schemaReadyByDb = new WeakMap<D1DatabaseLike, Promise<void>>();
 
 const SCHEMA_STATEMENTS = [
   `CREATE TABLE IF NOT EXISTS users (
@@ -120,17 +120,19 @@ const SCHEMA_STATEMENTS = [
 ];
 
 async function ensureSchema(db: D1DatabaseLike): Promise<void> {
-  if (!schemaReadyPromise) {
-    schemaReadyPromise = (async () => {
+  let promise = schemaReadyByDb.get(db);
+  if (!promise) {
+    promise = (async () => {
       for (const sql of SCHEMA_STATEMENTS) {
         await db.prepare(sql).run();
       }
     })().catch((err) => {
-      schemaReadyPromise = null;
+      schemaReadyByDb.delete(db);
       throw err;
     });
+    schemaReadyByDb.set(db, promise);
   }
-  await schemaReadyPromise;
+  await promise;
 }
 
 const encoder = new TextEncoder();

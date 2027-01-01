@@ -28,6 +28,24 @@ async function bootstrap() {
   const db = getDatabase();
   app.use('/api', createAuthRouter(db));
 
+  app.use('/api', (err: unknown, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (!err) {
+      next();
+      return;
+    }
+    const maybeErr = err as { type?: string; status?: number };
+    if (maybeErr.type === 'entity.too.large' || maybeErr.status === 413) {
+      res.status(413).json({ ok: false, message: 'حجم درخواست بیش از حد مجاز است.' });
+      return;
+    }
+    if (err instanceof SyntaxError && maybeErr.status === 400) {
+      res.status(400).json({ ok: false, message: 'قالب JSON درخواست نامعتبر است.' });
+      return;
+    }
+    console.error('[faalino-server] API middleware error:', err instanceof Error ? err.message : String(err));
+    res.status(500).json({ ok: false, message: 'خطایی در پردازش درخواست رخ داد.' });
+  });
+
   if (!isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
